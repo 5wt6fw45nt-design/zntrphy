@@ -35,19 +35,9 @@ zentrophy/
 ├── packaging/            # spec de PyInstaller, scripts de build por SO
 ├── manual/                # manual de usuario (fuente + PDF)
 ├── branding/              # logo e íconos (.icns/.ico)
-├── mobile-companion/      # ZNTRPHY Verify, PWA de solo verificación (ver su README)
 ├── SECURITY.md
 └── pyproject.toml
 ```
-
-## App móvil: ZNTRPHY Verify
-
-`mobile-companion/` es una PWA (web app instalable) de **solo
-verificación**: nunca genera semillas ni maneja claves privadas, dado
-que un teléfono no puede ofrecer garantías de air-gapped comparables a
-una laptop dedicada. Sirve para derivar/verificar direcciones desde un
-descriptor público, como paso de verificación adicional descrito en el
-manual. Ver [`mobile-companion/README.md`](mobile-companion/README.md).
 
 ## Requisitos
 
