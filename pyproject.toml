@@ -1,0 +1,22 @@
+[project]
+name = "zntrphy"
+version = "0.1.0"
+description = "Generador air-gapped de claves Bitcoin para autocustodia (BIP39, passphrase, PIN, multisig)"
+requires-python = ">=3.12,<3.13"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "fnalysis.com" }]
+dependencies = [
+    "embit==0.8.0",
+    "cryptography>=44.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "bip_utils",
+    "pyinstaller",
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

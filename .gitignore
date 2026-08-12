@@ -1,0 +1,12 @@
+# Entornos virtuales y artefactos de build
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+
+# macOS
+.DS_Store

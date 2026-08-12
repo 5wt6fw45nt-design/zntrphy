@@ -1,0 +1,21 @@
+# Dependencias de RUNTIME (lo que se empaqueta en el ejecutable), con hashes
+# SHA256 verificables. Generado en macOS arm64 (Python 3.12) descargando cada
+# wheel/sdist exacto con `pip download --no-deps` y calculando su hash con
+# `shasum -a 256` / `pip hash`.
+#
+# IMPORTANTE: PyInstaller no cross-compila (ver README/BUILD) — cada build
+# (macOS/Windows/Linux) se hace nativamente en esa plataforma, y ESTE archivo
+# debe regenerarse en cada una repitiendo la receta de arriba, porque los
+# wheels (y por lo tanto sus hashes) son distintos por plataforma para
+# paquetes con extensiones compiladas (cryptography, cffi). embit y pycparser
+# son puros Python y su hash no cambia entre plataformas.
+#
+# Instalar con: pip install --require-hashes -r packaging/requirements.txt
+embit==0.8.0 \
+    --hash=sha256:8bf4b10073c67400370ce523fb16f035fe759f6fdd987c579bdcc268d75ed770
+cryptography==50.0.0 \
+    --hash=sha256:031e2d5dd4bb9caa3ca9c82e5a197fd8ae680232cee62603d1a813f3f07e3d03
+cffi==2.1.0 \
+    --hash=sha256:78474632761faa0fb96f30b1c928c84ebcf68713cbb80d15bab09dfe61640fde
+pycparser==3.0 \
+    --hash=sha256:b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992

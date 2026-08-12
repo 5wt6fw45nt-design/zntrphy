@@ -1,0 +1,6 @@
+{
+  "_source": "https://github.com/bitcoin/bips/blob/master/bip-0380.mediawiki (sección de checksum, ejemplo oficial)",
+  "valid": [
+    {"descriptor_no_checksum": "raw(deadbeef)", "checksum": "89f8spxm"}
+  ]
+}
