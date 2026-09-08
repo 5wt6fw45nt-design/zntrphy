@@ -41,18 +41,34 @@ zentrophy/
 
 ## Requisitos
 
-- **Python 3.12.x exactamente** (`pyproject.toml` lo fija con
-  `>=3.12,<3.13`). No se ha probado con 3.13 ni 3.14; `coincurve`
+- **Python 3.12.x o 3.13.x** (`pyproject.toml` lo fija con
+  `>=3.12,<3.14`). Verificado en septiembre de 2026: los 275 tests del
+  proyecto (272 de lógica/criptografía + 3 de GUI) pasan sin cambios de
+  código en ambas versiones, y todas las dependencias de runtime
+  (`embit`, `cryptography`) y de build (`pyinstaller`) instalan limpio
+  en las dos. **3.14 todavía no está soportado**: `coincurve`
   (dependencia de `bip_utils`, usada solo para los tests de
-  verificación cruzada, nunca en la app final) suele tardar en dar
-  soporte a versiones de Python muy recientes, y ha fallado en el
-  pasado al compilar en 3.14.
+  verificación cruzada, nunca en la app final) aún no publica wheel
+  precompilada para 3.14 (última versión, 21.0.0, solo llega a 3.13),
+  así que instalar el entorno de desarrollo en 3.14 puede intentar
+  compilarla desde cero y fallar como en el pasado. La app final (sin
+  los extras de `dev`) no depende de `coincurve`, así que este límite
+  es solo para quien vaya a correr los tests, no para el usuario final
+  del ejecutable. Revisar de nuevo cuando `coincurve` publique wheels
+  para 3.14.
 - **tkinter debe estar instalado**, no es un paquete de `pip`, va ligado
   al propio intérprete de Python:
-  - macOS: `brew install python@3.12 python-tk@3.12`.
-  - Linux (Debian/Ubuntu): `sudo apt install python3.12-tk` (o el
-    equivalente en tu distribución, ej. `python3-tkinter` en Fedora).
-    Si al ejecutar `python -m keygen` ves
+  - macOS: `brew install python@3.13 python-tk@3.13` (o `@3.12` si usas
+    esa versión).
+  - Linux (Debian/Ubuntu 24.04 "noble"): `sudo apt install python3-tk`
+    instala el tkinter del Python 3.12 del sistema (verificado). Para
+    3.13, Ubuntu 24.04 no trae un paquete `python3.13-tk` en sus repos
+    oficiales (lo intentamos y no existe); hace falta añadir el PPA
+    `deadsnakes` (`sudo add-apt-repository ppa:deadsnakes/ppa`) y luego
+    `sudo apt install python3.13-tk`, o compilar Tcl/Tk aparte. En otras
+    distros el paquete equivalente suele llamarse `python3-tkinter`
+    (Fedora) o similar — revisa el nombre exacto para tu versión de
+    Python. Si al ejecutar `python -m keygen` ves
     `ModuleNotFoundError: No module named '_tkinter'`, es justo esto:
     falta el paquete del sistema, no basta con `pip install`.
   - Windows: el instalador oficial de python.org ya incluye tkinter,
@@ -62,14 +78,18 @@ zentrophy/
 
 - **`ModuleNotFoundError: No module named '_tkinter'`** (Linux sobre
   todo): falta el paquete de tkinter del sistema operativo, ver arriba.
-- **Falla al compilar `coincurve`/`bip_utils`** durante
-  `pip install --require-hashes -r packaging/requirements.txt`: casi
-  siempre es la versión de Python. Confirma con `python --version` que
-  sea exactamente 3.12.x antes de seguir.
+- **Falla al compilar `coincurve`/`bip_utils`**: casi siempre significa
+  que estás en Python 3.14 o más nuevo (`coincurve` aún no publica
+  wheel precompilada ahí). Confirma con `python --version` que sea
+  3.12.x o 3.13.x antes de seguir.
 - **`pip install --require-hashes` falla con hashes que no coinciden**:
-  asegúrate de estar en un venv limpio (`python3.12 -m venv .venv`
-  desde cero) y de no tener `pip.conf`/mirrors propios que sirvan
-  paquetes distintos a PyPI.
+  asegúrate de estar en un venv limpio (`python3.13 -m venv .venv` o
+  `python3.12 -m venv .venv` desde cero) y de no tener
+  `pip.conf`/mirrors propios que sirvan paquetes distintos a PyPI. Los
+  hashes de `packaging/requirements.txt` se generaron en macOS
+  arm64/Python 3.12; si los regeneras en otra plataforma o versión,
+  actualízalos con `pip-compile --generate-hashes` y verifica cada uno
+  de nuevo antes de confiar en ellos.
 - **En Linux, la app no arranca y no da ningún error visible**: prueba
   a lanzarla desde una terminal (`python -m keygen`) en vez de hacer
   doble clic, así se ve el traceback real en vez de que la ventana se
@@ -78,7 +98,7 @@ zentrophy/
 ## Setup para desarrollo
 
 ```bash
-python3.12 -m venv .venv
+python3.13 -m venv .venv   # o python3.12 -m venv .venv
 source .venv/bin/activate  # o .venv\Scripts\activate en Windows
 pip install --upgrade pip
 pip install --require-hashes -r packaging/requirements.txt

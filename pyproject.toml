@@ -2,7 +2,7 @@
 name = "zntrphy"
 version = "0.1.0"
 description = "Generador air-gapped de claves Bitcoin para autocustodia (BIP39, passphrase, PIN, multisig)"
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.12,<3.14"
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "fnalysis.com" }]
