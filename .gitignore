@@ -10,3 +10,6 @@ dist/
 
 # macOS
 .DS_Store
+
+# Exported key files (never commit)
+*.zentrophy.json
